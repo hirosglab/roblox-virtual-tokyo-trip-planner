@@ -1,145 +1,141 @@
 ---
-title: "Roblox Zone C Tsukiji Outer Market Area Design Spec"
-type: "specification-zone-c-tsukiji"
+title: "Roblox Zone C Omoide Yokocho Area Design Spec"
+type: "specification-zone-c-omoideyokocho"
 status: "approved"
 tags:
-  - roblox-spatial-design
-  - zone-c
-  - tsukiji-outer-market
-  - info-board-13
-  - 3d-object-placement
+- roblox-spatial-design
+- zone-c
+- omoide-yokocho
+- info-board-02
+- 3d-object-placement
 links:
-  - "../index.md"
-  - "../object-deployment-plan.md"
-  - "./room-spatial-dimension-spec.md"
-  - "./info-board-featured-spots.md"
-  - "./info-board-specific-shops.md"
-  - "./workspace-hierarchy.md"
-description: "Spatial layout, elevation and plan specifications, and 3D placement transforms and dynamic appearance animation specs for sushi props and surrounding objects in front of InfoBoard_13_TsukijiOuterMarket in Zone C."
+- "../index.md"
+- "../object-deployment-plan.md"
+- "./room-spatial-dimension-spec.md"
+- "./info-board-featured-spots.md"
+- "./info-board-specific-shops.md"
+- "./workspace-hierarchy.md"
+description: "Spatial layout specification for the area in front of InfoBoard_02_OmoideYokocho in Zone C, covering elevation and plan layout specs, 3D red lantern prop placement transforms, and dynamic appearance and lighting control sequences"
 ---
 
-# Roblox Zone C Tsukiji Outer Market Area Design Spec
+# Roblox Zone C Omoide Yokocho Area Design Spec
 
-Based on `room-spatial-dimension-spec.md` and `info-board-featured-spots.md`, this document defines the 3D spatial design, elevation and plan layout specifications, and placement transforms and dynamic appearance animation control specifications for surrounding 3D food props (such as sushi objects) in the area in front of **InfoBoard_13_TsukijiOuterMarket** located on `MainWall_04` (south side) in Zone C.
+Based on room-spatial-dimension-spec.md and info-board-featured-spots.md, this document defines the 3D spatial design, elevation and plan layout specifications, 3D prop placement transforms, and dynamic appearance and lighting animation specifications for the area in front of **InfoBoard_02_OmoideYokocho** along MainWall in Zone C.
 
-## 🏛️ Area Overview & Spatial Concept
+## Area Overview & Spatial Concept
 
-The area in front of `InfoBoard_13_TsukijiOuterMarket` is a main exhibition zone in Zone C where visitors can experience and view the vibrant seafood and sushi culture of the Tsukiji Outer Market.
-Centered around the featured sightseeing information board (`InfoBoard_13`) mounted on the wall, 3D food props (various sushi 3D Models: Toro, Tamago, and Salmon) are deployed on the Zone C floor in front (`Y = 0.2 studs`) and above the information board (`Y = 15.0 studs`).
-When a player approaches the front of the information board, the design builds an interactive effect in which the sushi props pop up along the movement direction and line of sight, enhancing immersion.
+The area in front of InfoBoard_02_OmoideYokocho is a primary showcase zone in Zone C where visitors can experience and view the nostalgic alleyway and red lantern culture inspired by Shinjuku Omoide Yokocho.
+Centered around the featured sightseeing information board (InfoBoard_02) mounted on the wall, 3D lantern props (Prop_Lantern_Red_01 through 08 3D Models / BaseParts) are deployed in the upper space (Y = 12.0 studs) in front of the board.
+When a player approaches the board and surrounding lantern zone, pairs of lanterns appear and light up sequentially, and once all lanterns are visible, a welcome attention sound effect (SE_Welcome_Izakaya) plays to heighten spatial immersion.
 
-## 📐 Elevation & Plan Layout Specifications
+## Elevation & Plan Layout Specifications
 
-The composition and dimensional specifications for elevation and plan in this area conform to the following SVG design drawings managed as assets.
+Elevation and plan configurations and dimensional specifications for this area follow the SVG reference drawings managed as project assets.
 
 ### 1. Elevation Spec
-- **Reference Asset**: `tsukiji-outer-market-elevation-spec.svg` (`./roblox-world/assets/tsukiji-outer-market-elevation-spec.svg`)
-  ![Roblox Tsukiji Outer Market Elevation Diagram](../assets/tsukiji-outer-market-elevation-spec.svg)`
-- **Key Structures**:
-  * **MainWall_04**: Height `30.0 studs` / Thickness `2.0 studs` / Wood-grain finish
-  * **InfoBoard_13_TsukijiOuterMarket**:
-    * Wall Mount center height: `Y = 7.00 studs`
-    * Size: `12.0, 9.0, 0.4 studs`
-    * Front `Display_Surface` (`SurfaceGui 1024x768`): Left area description text / Right outer market visual image
-  * **Floor Placement Level**: Zone C floor Top Elevation `Y = 0.20 studs` (Floor prop placement reference plane: `Y = 4.00 studs` / Aerial prop placement reference plane: `Y = 15.00 studs`)
+- Reference Asset: omoideyokocho-outer-market-elevation-spec.svg (./roblox-world/assets/omoideyokocho-outer-market-elevation-spec.svg)
+  ![Roblox Omoide Yokocho Elevation Diagram](../assets/omoideyokocho-outer-market-elevation-spec.svg)
+- Key Structures:
+  - MainWall: Height 30.0 studs / Thickness 2.0 studs / Wood-grain finish
+  - InfoBoard_02_OmoideYokocho:
+    - Wall Mount Center Height: Y = 7.00 studs
+    - Size: 12.0, 9.0, 0.4 studs
+    - Front Display_Surface (SurfaceGui 1024x768): Left area description text / Right Omoide Yokocho visual illustration
+  - Floor Placement Level: Zone C floor Top Elevation Y = 0.20 studs (Aerial lantern prop reference elevation: Y = 12.00 studs)
 
 ### 2. Plan Spec
-- **Reference Asset**: `tsukiji-outer-market-plan-spec.svg` (`./roblox-world/assets/tsukiji-outer-market-plan-spec.svg`)
-  ![Roblox Tsukiji Outer Market Plan Diagram](../assets/tsukiji-outer-market-plan-spec.svg)`
-- **Layout Axes**:
-  * `MainWall_04` wall position: `Z = 107.00 studs`
-  * `InfoBoard_13` placement position: `X = 22.00 studs, Z = 105.00 studs`
-  * Exhibition prop group deployment area: `X = 15.0 ~ 37.0 studs, Z = 68.0 ~ 94.0 studs` (Walking and viewing zone in front of `InfoBoard_13`)
+- Reference Asset: omoideyokocho-outer-market-plan-spec.svg (./roblox-world/assets/omoideyokocho-outer-market-plan-spec.svg)
+  ![Roblox Omoide Yokocho Plan Diagram](../assets/omoideyokocho-outer-market-plan-spec.svg)
+- Layout Axes:
+  - InfoBoard_02 Position: X = 22.00 studs, Z = 105.00 studs
+  - Prop Deployment Zone: Upper space around InfoBoard_02 (Y = 12.0 studs)
 
-## 🍣 3D Object & Prop Deployment Transform Table
+## 3D Object & Prop Deployment Transform Table
 
-Coordinate list of 3D objects (sushi prop group) adjusted and placed on the floor (`Y = 4.0 studs`) and above the information board (`Y = 15.0 studs`) in the area in front of `InfoBoard_13`.
-A sequential appearance sequence of 3 rows plus an upper group is configured along the movement direction from the Zone B side (`Z = 68.50`) toward the InfoBoard side (`Z = 93.50`) and above the information board (`Z = 101.79 ~ 102.59`).
+Coordinate list of 3D objects (lantern props) positioned in the upper space (Y = 12.0 studs) in front of InfoBoard_02, organized into a sequential appearance sequence of pairs (2 props per step).
 
 ### Prop Placement Table
 
 | Prop Name / Object ID | Item Type / Description | Position (X, Y, Z) | Orientation (Rx, Ry, Rz) | Parent Folder / Workspace Hierarchy | Sequential Step |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Prop_Sushi_Toro_03 | Fatty Tuna (Row 1: Zone B side) | (28, 4, 82.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Toro_03 | Step 1 (Simultaneous) |
-| Prop_Sushi_Tamago_03 | Egg (Row 1: Zone B side) | (24, 5, 82.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Tamago_03 | Step 1 (Simultaneous) |
-| Prop_Sushi_Salmon_03 | Salmon (Row 1: Zone B side) | (14.5, 4, 82.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Salmon_03 | Step 2 |
-| Prop_Sushi_Toro_02 | Fatty Tuna (Row 2: Center) | (15.5, 4, 91) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Toro_02 | Step 3 (Simultaneous) |
-| Prop_Sushi_Tamago_02 | Egg (Row 2: Center) | (19.5, 4, 91) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Tamago_02 | Step 3 (Simultaneous) |
-| Prop_Sushi_Salmon_02 | Salmon (Row 2: Center) | (29.5, 4, 91) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Salmon_02 | Step 4 |
-| Prop_Sushi_Toro_01 | Fatty Tuna (Row 3: In front of board) | (33, 4, 98.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Toro_01 | Step 5 (Simultaneous) |
-| Prop_Sushi_Tamago_01 | Egg (Row 3: In front of board) | (29, 4, 98.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Tamago_01 | Step 5 (Simultaneous) |
-| Prop_Sushi_Salmon_01 | Salmon (Row 3: In front of board) | (19.5, 4, 98.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Salmon_01 | Step 6 |
-| Prop_Sushi_Toro_04 | Fatty Tuna (Upper) | (30, 12, 101.5) | (-19.47, 21.21, -9.12) | Workspace.Props.TsukijiArea / Prop_Sushi_Toro_04 | Step 7 (Simultaneous) |
-| Prop_Sushi_Tamago_04 | Egg (Upper) | (26.5, 12, 102.5) | (0, 0, 0) | Workspace.Props.TsukijiArea / Prop_Sushi_Tamago_04 | Step 7 (Simultaneous) |
-| Prop_Sushi_Salmon_04 | Salmon (Upper) | (20, 10, 104.5) | (-29.587, -32.674, 17.571) | Workspace.Props.TsukijiArea / Prop_Sushi_Salmon_04 | Step 7 (Simultaneous) |
+| Prop_Lantern_Red_01 | Red Lantern (Pair 1) | (-74.00, 12.00, -30.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_01 | Step 1 (Simultaneous) |
+| Prop_Lantern_Red_02 | Red Lantern (Pair 1) | (-68.00, 12.00, -43.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_02 | Step 1 (Simultaneous) |
+| Prop_Lantern_Red_03 | Red Lantern (Pair 2) | (-82.00, 12.00, -34.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_03 | Step 2 (Simultaneous) |
+| Prop_Lantern_Red_04 | Red Lantern (Pair 2) | (-76.00, 12.00, -46.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_04 | Step 2 (Simultaneous) |
+| Prop_Lantern_Red_05 | Red Lantern (Pair 3) | (-89.00, 12.00, -38.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_05 | Step 3 (Simultaneous) |
+| Prop_Lantern_Red_06 | Red Lantern (Pair 3) | (-82.00, 12.00, -50.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_06 | Step 3 (Simultaneous) |
+| Prop_Lantern_Red_07 | Red Lantern (Pair 4) | (-94.00, 12.00, -41.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_07 | Step 4 (Simultaneous) |
+| Prop_Lantern_Red_08 | Red Lantern (Pair 4) | (-87.00, 12.00, -52.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_08 | Step 4 (Simultaneous) |
 
-## ⚡ Dynamic Appearance & Audio System Architecture
+## Dynamic Appearance & Audio System Architecture
 
-To optimize performance in multiplayer environments including mobile devices and reduce network load, the prop appearance gimmick in this area is built and executed via client-side control (`LocalScript`).
+To optimize client performance and reduce network overhead in multiplayer sessions including mobile devices, the prop appearance gimmick is implemented and executed on the client via a LocalScript.
 
-### 1. Detection & Trigger Control (Combined Distance and Front-Facing Individual Evaluation)
-- **Script Placement**: Placed as a `LocalScript` under `StarterPlayer.StarterPlayerScripts`.
-- **Target Object Reference**: Dynamically references `Workspace.Featured_Sightseeing_Spots_Boards.InfoBoard_13_TsukijiOuterMarket`.
-- **Sensing Logic (Distance and Front Determination)**:
-  * Monitors the distance between each logged-in player's own character (`HumanoidRootPart`) and `InfoBoard_13_TsukijiOuterMarket` on `RunService.Heartbeat`, detecting when the player is within **40 studs** and in front of the board.
-  * Calculates the horizontal (XZ plane) dot product between the board's front direction vector (`-boardPivot.LookVector`) and the player position, applying a strict viewing-angle threshold (`threshold > 0.9`) to prevent false triggers from adjacent boards.
-  * As a close-range fallback, if a player comes within **15 studs** of the board, they are treated as being in front regardless of angle, preventing unexpected hiding caused by minor movement jitter.
-- **Trigger Condition**: Starts the appearance sequence when approaching under valid conditions (`isInFront = true`), and resets all props to a hidden state when moving outside the conditions.
+### 1. Detection & Trigger Control (XZ Bounding Box with Individually Tuned Margins)
+- Script Location: Placed as a LocalScript (OmoideYokocho_PropController) under StarterPlayer.StarterPlayerScripts.
+- Target Object Reference: Dynamically looks up Workspace.Featured_Sightseeing_Spots_Boards.InfoBoard_02_OmoideYokocho (logs a warning and exits if not found).
+- Detection Logic (XZ Min/Max Bounds + Individual Margins):
+  - Monitors the local player's character HumanoidRootPart position (pPos) on RunService.Heartbeat.
+  - Computes minimum and maximum X and Z bounds (minX, maxX, minZ, maxZ) from the following reference points (targetPoints):
+    - (-90.93, 7, -52.5) / InfoBoard_02_OmoideYokocho reference point
+    - (-94, 12, -41) / Prop_Lantern_Red_07 reference point
+    - (-87, 12, -52) / Prop_Lantern_Red_08 reference point
+    - (-74, 12, -30) / Prop_Lantern_Red_01 reference point
+    - (-68, 12, -43) / Prop_Lantern_Red_02 reference point
+  - Applies X-axis margin (MARGIN_X = 3) and Z-axis margin (MARGIN_Z = 3) to cover the lantern zone while reducing false triggers near adjacent boards or zones, checking whether minX <= pPos.X <= maxX and minZ <= pPos.Z <= maxZ (serving as one of the experimental detection implementations compared across all 18 areas).
+- Trigger Conditions: Starts the appearance sequence (showLanternSequence) when entering the area (isInArea = true) while not currently animating, and resets all props to hidden and unlit (hideAllLanterns) when leaving the area (isInArea = false).
 
-### 2. Popup Animation & SE Playback Mechanism
-- **Initial State Management**:
-  * To prevent flickering (instant appearance) at game start due to network lag, all prop properties are pre-configured in Roblox Studio with `Transparency = 1` and `CanCollide = false`.
-  * The initialization function `hideAllSushi()` executed at script startup retains original size and `CFrame` data and hides props as a safety net.
-- **Centralized Sound Management**:
-  * Places the pop sound asset `SE_Pop_Common` (`SoundId: rbxassetid://100517105966579`) under the `Workspace.AudioAssets` folder for centralized management.
-- **Pop-Up Animation Effect (`TweenService`)**:
-  * Maintains `CanCollide = false` during animation execution to prevent player movement snagging.
-  * When each prop appears, performs a popup interpolation over approximately `0.35 seconds` from a downward offset (`-1.5` to `-5 studs`) and shrunk state (`scale 0.2`) to its original position and size using `Enum.EasingStyle.Back` and `Enum.EasingDirection.Out`.
-  * Simultaneously with the start of the popup effect, resets `SE_Pop_Common` playback position (`TimePosition = 0`) to sequentially play the "pop" sound effect.
+### 2. Pop-Up Animation, Sound Effects & Light Control Mechanism
+- Initial State Management:
+  - Records each target prop's (Prop_Lantern_Red_01 through 08) initial Scale or Size and initial CFrame in originalData upon script startup.
+  - Calls hideAllLanterns() to set BasePart Transparency = 1, disable descendant Light objects (such as PointLight) with Enabled = false, and restore initial scale or size.
+- Light (PointLight, etc.) Toggle:
+  - Uses helper function setPropLightEnabled(prop, enabled) to scan descendants (GetDescendants) for IsA("Light") and toggle Enabled to true (on) or false (off).
+- Centralized Sound Management:
+  - References sound assets organized under Workspace.AudioAssets, including SE_Pop_Common (SoundId: rbxassetid://100517105966579, Volume: 0.8, RollOffMaxDistance: 50) and SE_Welcome_Izakaya.
+- Pop-Up Animation & Lighting (animatePopIn):
+  - Sets prop transparency back to 0 and enables internal lights via setPropLightEnabled(prop, true) when a prop appears.
+  - For Models, interpolates over TWEEN_TIME (0.35 seconds) using Enum.EasingStyle.Back and Enum.EasingDirection.Out (via RunService.Heartbeat) from an offset start CFrame (startCF = origCF * CFrame.new(0, -1.5, 0)) and scaled-down size (origScale * 0.2) back to the original scale and CFrame.
+  - For BaseParts, interpolates over TWEEN_TIME (0.35 seconds) using TweenService (popTweenInfo: Back / Out) from a -5 stud vertical offset and 0.2x size back to the original Size and CFrame.
+  - Resets SE_Pop_Common TimePosition to 0 and plays it at the start of each step's pop-up animation, and plays SE_Welcome_Izakaya after all 4 steps complete.
 
-### 3. Staggered Appearance Sequence (From Zone B Side Along Movement Direction)
-Following the movement path of players advancing from the Zone B side toward the board, staggered appearance is executed across 7 steps (interval per step: `DELAY_TIME = 0.25 seconds`).
+### 3. Staggered Appearance Sequence (2 Props per Pair)
+As the player approaches, lanterns appear and light up across 4 steps with DELAY_TIME = 0.25 seconds between steps.
 
-    Step 1: [Row 1 (Zone B side)] Prop_Sushi_Toro_03 & Prop_Sushi_Tamago_03 pop up with SE
-    Step 2: [Row 1 (Zone B side)] Prop_Sushi_Salmon_03 pops up with SE
-    Step 3: [Row 2 (Center)] Prop_Sushi_Toro_02 & Prop_Sushi_Tamago_02 pop up with SE
-    Step 4: [Row 2 (Center)] Prop_Sushi_Salmon_02 pops up with SE
-    Step 5: [Row 3 (In front of board)] Prop_Sushi_Toro_01 & Prop_Sushi_Tamago_01 pop up with SE
-    Step 6: [Row 3 (In front of board)] Prop_Sushi_Salmon_01 pops up with SE
-    Step 7: [Upper (Above board)] Prop_Sushi_Toro_04 & Prop_Sushi_Tamago_04 & Prop_Sushi_Salmon_04 pop up simultaneously with SE
+    Step 1: Play SE_Pop_Common -> Pop up and light Prop_Lantern_Red_01 & Prop_Lantern_Red_02 -> Wait 0.25s
+    Step 2: Play SE_Pop_Common -> Pop up and light Prop_Lantern_Red_03 & Prop_Lantern_Red_04 -> Wait 0.25s
+    Step 3: Play SE_Pop_Common -> Pop up and light Prop_Lantern_Red_05 & Prop_Lantern_Red_06 -> Wait 0.25s
+    Step 4: Play SE_Pop_Common -> Pop up and light Prop_Lantern_Red_07 & Prop_Lantern_Red_08 -> Play SE_Welcome_Izakaya
 
-## 📂 Service & Workspace Hierarchy Integration
+## Service & Workspace Hierarchy Integration
 
-All objects, client scripts, and sound assets in the Tsukiji area are organized and stored according to the following hierarchy.
+All objects, client scripts, and audio assets for the Omoide Yokocho area are organized under the following hierarchy.
 
     Workspace
     ├── Featured_Sightseeing_Spots_Boards
-    │   └── InfoBoard_13_TsukijiOuterMarket
+    │   └── InfoBoard_02_OmoideYokocho
     ├── Props
-    │   └── TsukijiArea
-    │       ├── Prop_Sushi_Toro_01
-    │       ├── Prop_Sushi_Toro_02
-    │       ├── Prop_Sushi_Toro_03
-    │       ├── Prop_Sushi_Toro_04
-    │       ├── Prop_Sushi_Tamago_01
-    │       ├── Prop_Sushi_Tamago_02
-    │       ├── Prop_Sushi_Tamago_03
-    │       ├── Prop_Sushi_Tamago_04
-    │       ├── Prop_Sushi_Salmon_01
-    │       ├── Prop_Sushi_Salmon_02
-    │       ├── Prop_Sushi_Salmon_03
-    │       └── Prop_Sushi_Salmon_04
+    │   └── OmoideYokocho
+    │       ├── Prop_Lantern_Red_01
+    │       ├── Prop_Lantern_Red_02
+    │       ├── Prop_Lantern_Red_03
+    │       ├── Prop_Lantern_Red_04
+    │       ├── Prop_Lantern_Red_05
+    │       ├── Prop_Lantern_Red_06
+    │       ├── Prop_Lantern_Red_07
+    │       └── Prop_Lantern_Red_08
     └── AudioAssets
-        └── SE_Pop_Common (Sound)
+        ├── SE_Pop_Common (Sound)
+        └── SE_Welcome_Izakaya (Sound)
 
     StarterPlayer
     └── StarterPlayerScripts
-        └── Tsukiji_PropController (LocalScript)
+        └── OmoideYokocho_PropController (LocalScript)
 
-## 🔗 Related Documentation & Links
+## Related Documentation & Links
 
-- Main Index: `../index.md`
-- Overall Object Deployment Plan: `../object-deployment-plan.md`
-- Spatial Coordinates & Dimension Calculation Spec: `./room-spatial-dimension-spec.md`
-- Featured Sightseeing Spots Info Board Spec: `./info-board-featured-spots.md`
-- Workspace Hierarchy Spec: `./workspace-hierarchy.md`
+- Main Index: ../index.md
+- Overall Object Deployment Plan: ../object-deployment-plan.md
+- Spatial Coordinates & Dimension Spec: ./room-spatial-dimension-spec.md
+- Featured Sightseeing Spots Info Board Spec: ./info-board-featured-spots.md
+- Workspace Hierarchy Spec: ./workspace-hierarchy.md
