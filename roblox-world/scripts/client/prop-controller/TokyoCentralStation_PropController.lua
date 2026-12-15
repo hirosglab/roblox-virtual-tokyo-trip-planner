@@ -23,18 +23,17 @@ if not audioFolder then
 	audioFolder = workspace:WaitForChild("AudioAssets", 10) -- フォールバック
 end
 
-local tedenSound = audioFolder and audioFolder:WaitForChild("SE_Pop_Common", 10)
-local hoisasaSound = audioFolder and audioFolder:WaitForChild("SE_DEDEN", 10)
+local popSound = audioFolder and audioFolder:WaitForChild("SE_Pop_Common", 10)
+local tedenSound = audioFolder and audioFolder:WaitForChild("SE_DEDEN", 10)
+
+if popSound then
+	popSound.Volume = 0.8
+end
 
 if tedenSound then
 	tedenSound.Volume = 0.8
-	tedenSound.RollOffMaxDistance = 50
 end
 
-if hoisasaSound then
-	hoisasaSound.Volume = 0.8
-	hoisasaSound.RollOffMaxDistance = 50
-end
 
 -- ------------------------------------------------------------
 -- 2. Props > TokyoCentralStation フォルダから各ランタンを取得 (01〜28)
@@ -147,6 +146,14 @@ hideAllLanterns()
 -- ------------------------------------------------------------
 -- 効果音再生用ヘルパー関数
 -- ------------------------------------------------------------
+
+local function playPopSound()
+	if popSound then
+		popSound.TimePosition = 0
+		popSound:Play()
+	end
+end
+
 local function playTedenSound()
 	if tedenSound then
 		tedenSound.TimePosition = 0
@@ -154,12 +161,7 @@ local function playTedenSound()
 	end
 end
 
-local function playHoisasaSound()
-	if hoisasaSound then
-		hoisasaSound.TimePosition = 0
-		hoisasaSound:Play()
-	end
-end
+
 
 -- ------------------------------------------------------------
 -- ★ ポップアップアニメーション（ライトは点灯させずオフのまま）
@@ -228,7 +230,7 @@ local function showLanternSequence()
 	isAnimating = true
 
 	for i, group in ipairs(groups) do
-		playTedenSound()
+		playPopSound()
 		for _, prop in ipairs(group) do
 			animatePopIn(prop)
 		end
@@ -241,7 +243,7 @@ local function showLanternSequence()
 
 	-- すべて表示完了後に2秒ほど置いてから SE_DEDEN を再生
 	task.wait(1.0)
-	playHoisasaSound()
+	playTedenSound()
 
 	isAnimating = false
 end
