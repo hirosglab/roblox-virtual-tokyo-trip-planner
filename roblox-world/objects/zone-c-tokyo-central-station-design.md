@@ -15,115 +15,115 @@ links:
 - "./info-board-featured-spots.md"
 - "./info-board-specific-shops.md"
 - "./workspace-hierarchy.md"
-description: "Zone C の InfoBoard_10_TokyoStation 前地区における立体空間レイアウト、案内板立面・平面仕様、および青色ランタンプロップ（Prop_Lantern_Blue_01〜28）の3D配置トランスフォーム・動的出現・光源制御演出仕様書"
+description: "Design specification for Zone C around InfoBoard_10_TokyoStation covering spatial layout, elevation and plan dimensions, and 3D deployment transforms and dynamic appearance animations for blue lantern props (Prop_Lantern_Blue_01 to 28)"
 ---
 
 # Roblox Zone C Tokyo Central Station Area Design Spec
 
-本ドキュメントは room-spatial-dimension-spec.md および info-board-featured-spots.md に基づき、Zone C の MainWall_03（南東側）に位置する InfoBoard_10_TokyoStation 前地区の立体空間デザイン、立面・平面レイアウト仕様、ならびに周辺に配置する3D青色ランタンプロップ（Prop_Lantern_Blue_01〜28、全28個）の配置トランスフォームおよび動的出現アニメーション仕様を定義する。
+Based on room-spatial-dimension-spec.md and info-board-featured-spots.md, this document defines the 3D spatial design, elevation and plan layout specifications, and deployment transforms and dynamic appearance animation behavior for the 28 blue lantern props (Prop_Lantern_Blue_01 through Prop_Lantern_Blue_28) around InfoBoard_10_TokyoStation on MainWall_03 (southeast side) in Zone C.
 
-## 🏛️ Area Overview & Spatial Concept
+## Area Overview and Spatial Concept
 
-InfoBoard_10_TokyoStation 前地区は、東京中央駅周辺の洗練された都市景観や歴史ある赤れんが駅舎カルチャーを体験・視認できる Zone C の主要展示エリアである。
-壁面に備え付けられた主要観光案内板（InfoBoard_10）を中心に、提灯の並びの中心から半径 22 studs 以内にプレイヤーが接近した際、グループ単位（4グループ・各7個、計28個）で順次出現する演出を構築する。
-各グループのポップアップ時にポップサウンド（SE_Pop_Common）が再生され、全28個の出現完了から 1.0 秒後にアテンション音（SE_DEDEN）が再生されることで、エリア全体の没入感を高める設計とする。
+The area in front of InfoBoard_10_TokyoStation is a primary showcase zone in Zone C where visitors can experience and view the refined urban scenery and historic red-brick station culture around Tokyo Central Station.
+Centered around the featured sightseeing information board (InfoBoard_10), when a player approaches within a 22-stud radius from the midpoint of the lantern line, the props appear sequentially in 4 groups of 7 props each (28 props total).
+A pop sound effect (SE_Pop_Common) plays as each group pops in, and an attention sound effect (SE_DEDEN) plays 1.0 second after the full sequence of 28 props completes, enhancing area immersion.
 
-## 📐 Elevation & Plan Layout Specifications
+## Elevation and Plan Layout Specifications
 
-本エリアの立面および平面の構成・寸法仕様は、アセットとして管理されている以下の SVG 設計図面に準拠する。
+The elevation and plan configurations and dimension specifications for this area conform to the following SVG design diagrams managed as project assets.
 
-### 1. 立面仕様 (Elevation Spec)
-- **参照アセット**: tokyo-central-station-elevation-spec.svg (./roblox-world/assets/tokyo-central-station-elevation-spec.svg)
+### 1. Elevation Spec
+- **Reference Asset**: tokyo-central-station-elevation-spec.svg (./roblox-world/assets/tokyo-central-station-elevation-spec.svg)
 ![Roblox Tokyo Central Station Elevation Diagram](../assets/tokyo-central-station-elevation-spec.svg)
-- **主要構造**:
-  - **MainWall_03**: 高さ 30.0 studs / 厚み 2.0 studs / 木目調仕上げ
+- **Key Structures**:
+  - **MainWall_03**: Height 30.0 studs / Thickness 2.0 studs / Wood-grain finish
   - **InfoBoard_10_TokyoStation**:
-    - Wall Mount 中心高さ: Y = 7.00 studs
+    - Wall Mount center elevation: Y = 7.00 studs
     - Size: 12.0, 9.0, 0.4 studs
-    - 表面 Display_Surface (SurfaceGui 1024x768): 左側エリア解説文 / 右側東京中央駅ビジュアル画像
-  - **Floor Placement Level**: Zone C 床面 Top Elevation Y = 0.20 studs （青色ランタンプロップ設置基準面）
+    - Front Display_Surface (SurfaceGui 1024x768): Left area description text / Right Tokyo Central Station visual image
+  - **Floor Placement Level**: Zone C floor Top Elevation Y = 0.20 studs (reference placement surface for blue lantern props)
 
-### 2. 平面仕様 (Plan Spec)
-- **参照アセット**: tokyo-central-station-plan-spec.svg (./roblox-world/assets/tokyo-central-station-plan-spec.svg)
+### 2. Plan Spec
+- **Reference Asset**: tokyo-central-station-plan-spec.svg (./roblox-world/assets/tokyo-central-station-plan-spec.svg)
 ![Roblox Tokyo Central Station Plan Diagram](../assets/tokyo-central-station-plan-spec.svg)
-- **レイアウト軸**:
-  - InfoBoard_10 配置位置: X = 101.93 studs, Y = 7.00 studs, Z = 33.45 studs (MainWall_03上)
-  - 展示プロップ群展開領域: InfoBoard_10 周辺および中央基準位置からの近接エリア（判定トリガー距離: 22 studs）
+- **Layout Axes**:
+  - InfoBoard_10 placement position: X = 101.93 studs, Y = 7.00 studs, Z = 33.45 studs (on MainWall_03)
+  - Prop deployment zone: Proximity area around InfoBoard_10 and the central reference point (trigger distance: 22 studs)
 
-## 🏮 3D Object & Prop Deployment Transform Table
+## 3D Object and Prop Deployment Transform Table
 
-InfoBoard_10 前地区に調整・配置された 3D オブジェクト（青色ランタンプロップ群 01〜28）の構造とグループ分け一覧。
-4つのグループ（各7個ずつ）に分かれており、順番に順次出現シーケンスが組まれている。
+Structure and group breakdown of the 3D objects (blue lantern props 01 through 28) tuned and placed in the area in front of InfoBoard_10.
+The props are divided into 4 groups of 7 and follow a sequential appearance order.
 
 ### Prop Placement Table (Group Summary)
 
 | Group ID / Name | Item Type / Description | Prop Count | Parent Folder / Workspace Hierarchy | Sequential Step |
 | :--- | :--- | :--- | :--- | :--- |
-| Group 1 (Prop_Lantern_Blue_01〜07) | Blue Lantern / 青色ランタン (グループ1) | 7個 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_01〜07 | Step 1 (SE_Pop_Common再生) |
-| Group 2 (Prop_Lantern_Blue_08〜14) | Blue Lantern / 青色ランタン (グループ2) | 7個 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_08〜14 | Step 2 (SE_Pop_Common再生) |
-| Group 3 (Prop_Lantern_Blue_15〜21) | Blue Lantern / 青色ランタン (グループ3) | 7個 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_15〜21 | Step 3 (SE_Pop_Common再生) |
-| Group 4 (Prop_Lantern_Blue_22〜28) | Blue Lantern / 青色ランタン (グループ4) | 7個 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_22〜28 | Step 4 (SE_Pop_Common再生 -> 1.0秒待機 -> SE_DEDEN再生) |
+| Group 1 (Prop_Lantern_Blue_01 to 07) | Blue Lantern (Group 1) | 7 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_01 to 07 | Step 1 (Play SE_Pop_Common) |
+| Group 2 (Prop_Lantern_Blue_08 to 14) | Blue Lantern (Group 2) | 7 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_08 to 14 | Step 2 (Play SE_Pop_Common) |
+| Group 3 (Prop_Lantern_Blue_15 to 21) | Blue Lantern (Group 3) | 7 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_15 to 21 | Step 3 (Play SE_Pop_Common) |
+| Group 4 (Prop_Lantern_Blue_22 to 28) | Blue Lantern (Group 4) | 7 | Workspace.Props.TokyoCentralStation / Prop_Lantern_Blue_22 to 28 | Step 4 (Play SE_Pop_Common -> Wait 1.0s -> Play SE_DEDEN) |
 
-## ⚡ Dynamic Appearance & Audio System Architecture
+## Dynamic Appearance and Audio System Architecture
 
-本エリアのプロップ出現ギミックは、プレイヤーごとの個別ローカル演出として実行されるクライアント制御（LocalScript: TokyoCentralStation_PropController）によって構築・実行される。ローカルスクリプトで再生する効果音は個々のプレイヤー向けに再生されるため、初期に採用していた3D距離減衰や RollOffMaxDistance の設定は不採用とし、固定音量（Volume = 0.8）のみで制御する。
+The prop appearance effect in this area is built and executed via client-side control (LocalScript: TokyoCentralStation_PropController) running as an individual local effect per player. Because sound effects played by the LocalScript target each individual player locally, 3D distance attenuation and RollOffMaxDistance settings are not used; instead, playback uses a fixed volume (Volume = 0.8).
 
-### 1. 検出およびトリガー制御 (エリア中心基準の個別判定)
-- **スクリプト配置**: StarterPlayer.StarterPlayerScripts 配下に LocalScript (TokyoCentralStation_PropController) として配置。
-- **対象オブジェクト参照**:
+### 1. Detection and Trigger Control (Individual Judgment Based on Area Center)
+- **Script Location**: Placed as a LocalScript (TokyoCentralStation_PropController) under StarterPlayer.StarterPlayerScripts.
+- **Target Object References**:
   - InfoBoard_10_TokyoStation (Workspace.Featured_Sightseeing_Spots_Boards.InfoBoard_10_TokyoStation)
-  - プロップ格納フォルダ: Workspace.Props.TokyoCentralStation
-  - サウンド格納フォルダ: Workspace.Props.AudioAssets (または Workspace.AudioAssets フォールバック)
-- **感知ロジック (エリア内判定)**:
-  - グループ1の先頭と末尾（Prop_Lantern_Blue_01 および Prop_Lantern_Blue_07）の位置座標の中点を基準位置として算出し、プレイヤーの HumanoidRootPart との水平方向（XZ平面）の距離を RunService.Heartbeat で監視。
-  - 距離が 22 studs 以内（TRIGGER_DISTANCE = 22）に接近したことを検知してトリガーを起動。離れた場合は全プロップを非表示状態にリセットする。
+  - Prop container folder: Workspace.Props.TokyoCentralStation
+  - Sound container folder: Workspace.Props.AudioAssets (or Workspace.AudioAssets fallback)
+- **Detection Logic (In-Area Check)**:
+  - Computes the midpoint position between the first and last lantern in Group 1 (Prop_Lantern_Blue_01 and Prop_Lantern_Blue_07) as the reference center, and monitors horizontal (XZ-plane) distance to the player's HumanoidRootPart on RunService.Heartbeat.
+  - Triggers the sequence when distance is within 22 studs (TRIGGER_DISTANCE = 22). When the player moves out of range, resets all props back to the hidden state.
 
-### 2. ポップアップアニメーション & SE再生・光源制御メカニズム
-- **初期状態管理**:
-  - スクリプト起動時の初期化関数 hideAllLanterns() により、初期サイズ・スケール・CFrame データの記録および透明度 1（非表示）・ライト消灯（Light.Enabled = false）・初期サイズ/スケールへのリセットを実行。
-- **サウンド一括管理**:
-  - Workspace.Props.AudioAssets（または Workspace.AudioAssets）フォルダ配下にポップサウンドアセット SE_Pop_Common およびアテンション音 SE_DEDEN を配置して参照する（各 Volume = 0.8）。
-- **浮き出るアニメーション演出**:
-  - ポップアップ演出中はライトを点灯させずオフのまま維持する。
-  - Model の場合は初期スケールから 0.2 倍へ縮小し、下方向（Y 方向 -1.5 studs オフセット）から元の CFrame および初期スケールへ、TWEEN_TIME = 0.6 秒・Enum.EasingStyle.Back・Enum.EasingDirection.Out による補間でポップアップ表示する。
-  - BasePart の場合は初期サイズから 0.2 倍へ縮小し、下方向（Y 方向 -5 studs オフセット）から元の CFrame および初期サイズへ、TWEEN_TIME = 0.6 秒・Enum.EasingStyle.Back・Enum.EasingDirection.Out の TweenService でポップアップ表示する。
-  - 各グループのポップアップ演出開始と同時に SE_Pop_Common の再生位置をリセット (TimePosition = 0) して効果音を再生する。
-  - 全 28 個（4 グループ）のランタン出現シーケンス完了後、task.wait(1.0) を挟んで SE_DEDEN を再生する。
+### 2. Popup Animation, Sound Effect Playback, and Light Control Mechanism
+- **Initial State Management**:
+  - The initialization function hideAllLanterns() runs at startup to record initial size, scale, and CFrame data, set Transparency to 1 (hidden), turn lights off (Light.Enabled = false), and reset props to their initial size or scale.
+- **Centralized Sound Management**:
+  - References pop sound asset SE_Pop_Common and attention sound asset SE_DEDEN under Workspace.Props.AudioAssets (or Workspace.AudioAssets fallback), each configured with Volume = 0.8.
+- **Popup Animation Behavior**:
+  - Lights remain turned off during the popup animation and are not enabled.
+  - For a Model, scales down to 0.2x initial scale and offsets downward by -1.5 studs on the Y axis, then interpolates back to the original CFrame and initial scale over TWEEN_TIME = 0.6 seconds using Enum.EasingStyle.Back and Enum.EasingDirection.Out.
+  - For a BasePart, scales down to 0.2x initial size and offsets downward by -5 studs on the Y axis, then tweens back to the original CFrame and initial size over TWEEN_TIME = 0.6 seconds via TweenService using Enum.EasingStyle.Back and Enum.EasingDirection.Out.
+  - Resets SE_Pop_Common playback position (TimePosition = 0) and plays it at the start of each group's popup animation.
+  - After the full sequence across all 28 props (4 groups) finishes, waits task.wait(1.0) and plays SE_DEDEN.
 
-### 3. 時間差出現シーケンス (グループごと順次出現)
-プレイヤーの接近・エリアインに合わせて、以下の 4 ステップ（各ステップ間隔: DELAY_TIME = 0.4 秒、ポップアップ時間: TWEEN_TIME = 0.6 秒）で時間差出現を行う。
+### 3. Staggered Appearance Sequence (Group-by-Group Sequential Appearance)
+As the player approaches and enters the area, props appear across 4 steps with a step interval of DELAY_TIME = 0.4 seconds and a popup duration of TWEEN_TIME = 0.6 seconds.
 
-  Step 1: Prop_Lantern_Blue_01〜07 が SE_Pop_Common とともにポップアップ出現
-  Step 2: Prop_Lantern_Blue_08〜14 が SE_Pop_Common とともにポップアップ出現
-  Step 3: Prop_Lantern_Blue_15〜21 が SE_Pop_Common とともにポップアップ出現
-  Step 4: Prop_Lantern_Blue_22〜28 が SE_Pop_Common とともにポップアップ出現 -> 1.0秒待機 -> SE_DEDEN 再生
+  Step 1: Prop_Lantern_Blue_01 to 07 pop in with SE_Pop_Common
+  Step 2: Prop_Lantern_Blue_08 to 14 pop in with SE_Pop_Common
+  Step 3: Prop_Lantern_Blue_15 to 21 pop in with SE_Pop_Common
+  Step 4: Prop_Lantern_Blue_22 to 28 pop in with SE_Pop_Common -> Wait 1.0s -> Play SE_DEDEN
 
-## 📂 Service & Workspace Hierarchy Integration
+## Service and Workspace Hierarchy Integration
 
-東京中央駅エリアの全オブジェクト、クライアントスクリプト、およびサウンドアセットは、以下の階層構造に従って整理・格納する。
+All objects, client scripts, and sound assets for the Tokyo Central Station area are organized and stored under the following hierarchy.
 
     Workspace
-    ├── 🏛️ Featured_Sightseeing_Spots_Boards
-    │   └── 🖼️ InfoBoard_10_TokyoStation
-    ├── 📦 Props
-    │   ├── 📁 TokyoCentralStation
-    │   │   ├── Prop_Lantern_Blue_01 〜 07 (Group 1)
-    │   │   ├── Prop_Lantern_Blue_08 〜 14 (Group 2)
-    │   │   ├── Prop_Lantern_Blue_15 〜 21 (Group 3)
-    │   │   └── Prop_Lantern_Blue_22 〜 28 (Group 4)
-    │   └── 🔊 AudioAssets
-    │       ├── 🎵 SE_Pop_Common (Sound)
-    │       └── 🎵 SE_DEDEN (Sound)
-    └── 🔊 AudioAssets (Fallbacks)
+    ├── Featured_Sightseeing_Spots_Boards
+    │   └── InfoBoard_10_TokyoStation
+    ├── Props
+    │   ├── TokyoCentralStation
+    │   │   ├── Prop_Lantern_Blue_01 to 07 (Group 1)
+    │   │   ├── Prop_Lantern_Blue_08 to 14 (Group 2)
+    │   │   ├── Prop_Lantern_Blue_15 to 21 (Group 3)
+    │   │   └── Prop_Lantern_Blue_22 to 28 (Group 4)
+    │   └── AudioAssets
+    │       ├── SE_Pop_Common (Sound)
+    │       └── SE_DEDEN (Sound)
+    └── AudioAssets (Fallbacks)
 
     StarterPlayer
-    └── 📁 StarterPlayerScripts
-        └── 📜 TokyoCentralStation_PropController (LocalScript)
+    └── StarterPlayerScripts
+        └── TokyoCentralStation_PropController (LocalScript)
 
-## 🔗 Related Documentation & Links
+## Related Documentation and Links
 
-- メインインデックス: ../index.md
-- 全体オブジェクト配置計画: ../object-deployment-plan.md
-- 空間座標・寸法計算仕様書: ./room-spatial-dimension-spec.md
-- 主要観光スポット案内板仕様書: ./info-board-featured-spots.md
-- ワークスペース階層仕様書: ./workspace-hierarchy.md
+- Main Index: ../index.md
+- Object Deployment Plan: ../object-deployment-plan.md
+- Room Spatial Dimension Spec: ./room-spatial-dimension-spec.md
+- Info Board Featured Spots Spec: ./info-board-featured-spots.md
+- Workspace Hierarchy Spec: ./workspace-hierarchy.md
