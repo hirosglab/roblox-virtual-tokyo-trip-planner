@@ -32,7 +32,6 @@ local popSound = audioFolder and audioFolder:WaitForChild("SE_Pop_Common", 10)
 if popSound then
 	popSound.SoundId = "rbxassetid://100517105966579"
 	popSound.Volume = 0.8
-	popSound.RollOffMaxDistance = 50
 end
 
 -- 2. Props > TsukijiArea フォルダから各プロップを確実に取得（WaitForChild）
