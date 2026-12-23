@@ -25,12 +25,10 @@ local soundDeden = audioFolder and audioFolder:WaitForChild("SE_DEDEN", 10)
 
 if soundYo then
 	soundYo.Volume = 0.4
-	soundYo.RollOffMaxDistance = 50
 end
 
 if soundDeden then
 	soundDeden.Volume = 0.8
-	soundDeden.RollOffMaxDistance = 50
 end
 
 -- ------------------------------------------------------------
@@ -102,9 +100,19 @@ local function setLanternCollision(target, canCollide)
 end
 
 -- ------------------------------------------------------------
--- 非表示リセット処理
+-- 非表示リセット処理（SE の停止も行う）
 -- ------------------------------------------------------------
+local function stopSounds()
+	if soundYo then
+		soundYo:Stop()
+	end
+	if soundDeden then
+		soundDeden:Stop()
+	end
+end
+
 local function hideLantern()
+	stopSounds()
 	if lantern and originalData[lantern] then
 		setLanternTransparency(lantern, 1)
 		setLanternCollision(lantern, false)
