@@ -32,14 +32,12 @@ description: "Zone C の浅草寺・雷門地区における立体空間レイ�
 本エリアの空間判定およびプロップ基準座標は、以下のローカルスクリプト定義およびワールド設計仕様に準拠する。
 
 ### 1. 立面仕様 (Elevation Spec)
-- 参照アセット: sensoji-kaminarimon-elevation-spec.svg (./roblox-world/assets/sensoji-kaminarimon-elevation-spec.svg)
 - 主要構造:
   - 湧き上がり開始オフセット: 初期 CFrame に対して Y 方向 -6 studs (startCF = origCF * CFrame.new(0, -6, 0))
   - 検知エリア Y 範囲: 中心 Y = 7 studs / 高さ 15 studs (Y = -0.5 〜 14.5 studs)
   - Prop_Lantern_Kaminarimon: Model または BasePart として配置し、初期 PivotTo / CFrame および Scale / Size を保持
 
 ### 2. 平面仕様 (Plan Spec)
-- 参照アセット: sensoji-kaminarimon-plan-spec.svg (./roblox-world/assets/sensoji-kaminarimon-plan-spec.svg)
 - レイアウト軸:
   - 検知ボックス中心座標 (zoneCenter): X = -76 studs, Y = 7 studs, Z = 39 studs
   - 検知ボックスサイズ (zoneSize): X = 20 studs, Y = 15 studs, Z = 25 studs（従来の 35, 15, 45 studs から X・Z 方向を縮小調整）
