@@ -36,20 +36,22 @@ Elevation and plan configurations and dimensional specifications for this area f
 - Reference Asset: omoideyokocho-outer-market-elevation-spec.svg (./roblox-world/assets/omoideyokocho-outer-market-elevation-spec.svg)
   ![Roblox Omoide Yokocho Elevation Diagram](../assets/omoideyokocho-outer-market-elevation-spec.svg)
 - Key Structures:
-  - MainWall: Height 30.0 studs / Thickness 2.0 studs / Wood-grain finish
+  - MainWall_06: Height 30.0 studs (Y = 0.0–30.0) / Thickness 2.0 studs / Length 76.0 studs / Wood-grain finish (Material: Wood, CGA brown)
   - InfoBoard_02_OmoideYokocho:
-    - Wall Mount Center Height: Y = 7.00 studs
-    - Size: 12.0, 9.0, 0.4 studs
-    - Front Display_Surface (SurfaceGui 1024x768): Left area description text / Right Omoide Yokocho visual illustration
-  - Floor Placement Level: Zone C floor Top Elevation Y = 0.20 studs (Aerial lantern prop reference elevation: Y = 12.00 studs)
+    - Model Pivot Height: Y = 7.00 studs (WorldPivot: -90.93, 7. -52.5) — Note: this is the Model pivot reference, also used as the area-detection anchor in OmoideYokocho_PropController. The physical board assembly (Border) is centered at Y = 9.50 studs, spanning Y = 5.00–14.00
+    - Size: 12.0, 9.0, 0.4 studs (outer Border part; inner structure: Frame 10.0 × 8.0 × 0.3, Display_Surface 9.0 × 7.0 × 0.1)
+    - Orientation: Y-rotation 60° (wall-mounted on MainWall_06 face)
+    - Front Display_Surface (SurfaceGui 1024x768, FixedSize): Left area description text (Left_Frame) / Right Omoide Yokocho visual illustration (Right_Frame)
+  - Floor Placement Level: Zone C floor Top Elevation Y = 0.10 studs (ZoneC_Base_Floor: cylinder, thickness 0.2 studs, center at Y = 0.0)
+  - Aerial lantern prop reference elevation: Y = 12.00 studs (Prop_Lantern_Red_01 pivot: -74, 12, -30; all lantern anchor points in OmoideYokocho_PropController use Y = 12.00)
 
 ### 2. Plan Spec
 - Reference Asset: omoideyokocho-outer-market-plan-spec.svg (./roblox-world/assets/omoideyokocho-outer-market-plan-spec.svg)
   ![Roblox Omoide Yokocho Plan Diagram](../assets/omoideyokocho-outer-market-plan-spec.svg)
 - Layout Axes:
-  - InfoBoard_02 Position: X = 22.00 studs, Z = 105.00 studs
+  - Omoide Yokocho Introduction Area Outer Boundary: MainWall_06 lateral length 76.0 studs, divided into 3 sections on the plan → approx. 25.33 studs per section (design-plan zoning of the introduction area perimeter)
+  - InfoBoard_02 Horizontal Size: 12.0 studs (outer Border width)
   - Prop Deployment Zone: Upper space around InfoBoard_02 (Y = 12.0 studs)
-
 ## 3D Object & Prop Deployment Transform Table
 
 Coordinate list of 3D objects (lantern props) positioned in the upper space (Y = 12.0 studs) in front of InfoBoard_02, organized into a sequential appearance sequence of pairs (2 props per step).
@@ -64,7 +66,7 @@ Coordinate list of 3D objects (lantern props) positioned in the upper space (Y =
 | Prop_Lantern_Red_04 | Red Lantern (Pair 2) | (-76.00, 12.00, -46.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_04 | Step 2 (Simultaneous) |
 | Prop_Lantern_Red_05 | Red Lantern (Pair 3) | (-89.00, 12.00, -38.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_05 | Step 3 (Simultaneous) |
 | Prop_Lantern_Red_06 | Red Lantern (Pair 3) | (-82.00, 12.00, -50.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_06 | Step 3 (Simultaneous) |
-| Prop_Lantern_Red_07 | Red Lantern (Pair 4) | (-94.00, 12.00, -41.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_07 | Step 4 (Simultaneous) |
+| Prop_Lantern_Red_07 | Red Lantern (Pair 4) | (-94.00, 12.00, -41.00) | (0, -22, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_07 | Step 4 (Simultaneous) |
 | Prop_Lantern_Red_08 | Red Lantern (Pair 4) | (-87.00, 12.00, -52.00) | (0, 0, 0) | Workspace.Props.OmoideYokocho / Prop_Lantern_Red_08 | Step 4 (Simultaneous) |
 
 ## Dynamic Appearance & Audio System Architecture
