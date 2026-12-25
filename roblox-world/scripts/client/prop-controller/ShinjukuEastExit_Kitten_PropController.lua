@@ -48,7 +48,10 @@ if not shinjukuFolder then
 	return
 end
 
-local kittenProp = shinjukuFolder:WaitForChild("Prop_Kitten", 5)
+-- ★ StreamingEnabled が有効なため、プロップはプレイヤーが近づくまでクライアント側に存在しない。
+-- タイムアウト付きで待つと、参加直後（プロップ未ストリーム時）にタイムアウトして
+-- スクリプト自体が終了し、そのセッションでは一切表示されなくなる。無期限で待つこと。
+local kittenProp = shinjukuFolder:WaitForChild("Prop_Kitten")
 if not kittenProp then
 	warn("Prop_Kitten が見つかりませんでした")
 	return
@@ -71,9 +74,10 @@ elseif kittenProp:IsA("BasePart") then
 	}
 end
 
--- 状態管理フラグ（最初を nil にして、初回判定で必ず状態が切り替わるようにする）
+-- 状態管理フラグ
 local isNear = nil
 local isAnimating = false
+local kittenShown = false
 
 -- ------------------------------------------------------------
 -- 透明度切り替え補助関数
@@ -123,6 +127,9 @@ local function hideKitten()
 		end
 	end
 end
+
+-- 初期化処理（開始時は非表示・衝突無効）
+hideKitten()
 
 -- ------------------------------------------------------------
 -- 効果音再生用ヘルパー関数
@@ -245,16 +252,19 @@ end
 RunService.Heartbeat:Connect(function()
 	local isInRange = checkPlayerInRange()
 
-	-- 初回、または状態が切り替わったときのみ処理を実行
 	if isInRange ~= isNear then
 		isNear = isInRange
+	end
 
-		if isNear then
-			if not isAnimating then
-				task.spawn(showKittenSequence)
-			end
-		else
-			hideKitten()
+	if isNear then
+		-- 出現シーケンス中（約1.35秒）に範囲外へ出て戻ってきた場合でも、
+		-- シーケンス終了後に再び出現させる（kittenShown で多重起動を防止）
+		if not isAnimating and not kittenShown then
+			kittenShown = true
+			task.spawn(showKittenSequence)
 		end
+	else
+		kittenShown = false
+		hideKitten()
 	end
 end)
