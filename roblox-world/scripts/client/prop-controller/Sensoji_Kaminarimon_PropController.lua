@@ -13,12 +13,6 @@ local LocalPlayer = Players.LocalPlayer
 -- 1. サウンド（SE_YO, SE_DEDEN）の参照 (Workspace > AudioAssets)
 -- ------------------------------------------------------------
 local audioFolder = workspace:WaitForChild("AudioAssets", 10)
-if not audioFolder then
-	local propsFolder = workspace:FindFirstChild("Props")
-	if propsFolder then
-		audioFolder = propsFolder:FindFirstChild("AudioAssets")
-	end
-end
 
 local soundYo = audioFolder and audioFolder:WaitForChild("SE_YO", 10)
 local soundDeden = audioFolder and audioFolder:WaitForChild("SE_DEDEN", 10)
