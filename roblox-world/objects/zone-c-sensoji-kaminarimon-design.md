@@ -32,28 +32,26 @@ When a player enters the designated detection box (center -76.00, 7.00, 39.00 / 
 Spatial detection and prop reference coordinates for this area follow the LocalScript definitions and world design specifications below.
 
 ### 1. Elevation Spec
-- Key Structures:
-  - Prop_Lantern_Kaminarimon (Model / 3 constituent parts):
-    - Lantern_Kaminarimon (MeshPart): Height 9.00 studs / Width 8.00 studs / Depth 8.00 studs / Center Y = 9.43 studs
-    - kanagu_upper (MeshPart): Height 1.24 studs / Width 3.71 studs / Depth 3.90 studs / Center Y = 14.29 studs (upper lantern hardware)
-    - kanagu_lower (MeshPart): Height 1.32 studs / Width 4.66 studs / Depth 4.54 studs / Center Y = 4.66 studs (lower lantern hardware)
-    - Overall Model Bounding Box: 8.00 x 10.91 x 8.00 studs / Model Pivot Y = 7.00 studs / Scale = 1.0
-    - All parts Anchored = true / Initial state: Transparency = 1 (hidden) and CanCollide = false (applied by hideLantern() on script startup)
-  - Rising Animation Baseline:
-    - Start offset: -6.00 studs along Y relative to initial Pivot (startCF = origCF * CFrame.new(0, -6, 0))
-    - Duration: 1.2 seconds / Easing: Quad Out (smooth deceleration)
-  - Detection Zone Y Range: Center Y = 7.00 studs / Height 15.00 studs (Y = -0.50 to 14.50 studs)
 
+- **Key Structures**:
+  * **MainWall_05**: Height `30.0 studs` (Y = 0.0–30.0) / Thickness `2.0 studs` / Length `76.0 studs` / Wood-grain finish (Material: Wood, CGA brown) — wall runs along the Z axis at X = -92.66 (center Z = 53.5), mirroring MainWall_06 across the X axis
+  * **InfoBoard_17_Sensoji**:
+    * Wall Mount center height: `Y = 7.00 studs` (Model Pivot: -90.93, 7.00, 52.50) — Note: this is the Model pivot reference; the physical board assembly (Border) is centered at Y = 8.50 studs, spanning Y = 4.00–13.00
+    * Size: `12.0, 9.0, 0.4 studs` (outer Border part; inner structure: Frame 10.0 × 8.0 × 0.3, Display_Surface 9.0 × 7.0 × 0.1)
+    * Orientation: Y-rotation `120°` (wall-mounted on the MainWall_05 front face, board center X = -91.73, Z = 50.79)
+    * Front `Display_Surface` (`SurfaceGui 1024x768`): Left area description text (Left_Frame) / Right Senso-ji Kaminarimon visual illustration (Right_Frame)
+  * **Floor Placement Level**: Zone C floor Top Elevation `Y = 0.10 studs` (ZoneC_Base_Floor: cylinder, thickness 0.2 studs, center at Y = 0.0) — the board and props sit within the Zone C ring (board at radius ≈ 104.7 studs from origin, within the 115-stud Zone C floor radius)
+  * **Prop Placement Reference Planes**: Kaminarimon lantern pivot plane `Y = 7.00 studs` (Prop_Lantern_Kaminarimon pivot: -69, 7, 34; bounding box 8.0 × 10.91 × 8.0 studs, rising from Y = 1.00 with a 6-stud rise animation over 1.2 s; detection zone center (-76, 7, 39), size 20 × 15 × 25 studs in Sensoji_Kaminarimon_PropController)
+    
 ### 2. Plan Spec
-- Layout Axes:
-  - Prop_Lantern_Kaminarimon Position (Model Pivot): X = -69.00 studs, Y = 7.00 studs, Z = 34.00 studs (under Workspace / Props / Senso-ji)
-  - Detection Box Center (zoneCenter): X = -76.00 studs, Y = 7.00 studs, Z = 39.00 studs
-  - Detection Box Size (zoneSize): X = 20.00 studs, Y = 15.00 studs, Z = 25.00 studs (Bounds: X = -86.00 to -66.00 / Y = -0.50 to 14.50 / Z = 26.50 to 51.50 studs)
-  - Linked Sound Assets (Workspace / AudioAssets):
-    - SE_YO: Played when the rising animation begins (script Volume = 0.4)
-    - SE_DEDEN: Played 1.2 seconds after animation completion plus 0.5 seconds only if the player remains in the zone (script Volume = 0.8)
-    - On zone exit: stopSounds() stops both sound effects, and the lantern resets to hidden and non-collidable
 
+- **Layout Axes**:
+  - Senso-ji Introduction Area Outer Boundary: MainWall_05 lateral length 76.0 studs (wall runs along the Z axis at X = -92.66, center Z = 53.5), divided into 3 sections on the plan → approx. 25.33 studs per section (design-plan zoning of the introduction area perimeter)
+  - InfoBoard_17_Sensoji Horizontal Size: 12.0 studs (outer Border width), mounted on the MainWall_05 front face (Y-rotation 120°; board center X = -91.73, Z = 50.79; Model Pivot at X = -90.93, Z = 52.50)
+  - Prop Deployment Zone: single Kaminarimon lantern in the open area in front of InfoBoard_17, toward the map center (Prop_Lantern_Kaminarimon pivot at X = -69.00, Z = 34.00, bounding box footprint 8.0 × 8.0 studs)
+  - Prop Detection Zone (Sensoji_Kaminarimon_PropController): box zone centered at X = -76, Z = 39, size 20 × 25 studs in plan (X range: -86.0 to -66.0, Z range: 26.5 to 51.5) — the lantern rises from below when the player enters this zone
+  - Prop Deployment Zone elevation (cross-reference to Elevation Spec): lantern pivot plane at Y = 7.00 studs (rise animation starts 6 studs below at Y = 1.00)
+    
 ## 3D Object & Prop Deployment Transform Table
 
 List of 3D lantern props and linked sound assets deployed in the Senso-ji Kaminarimon area.
@@ -63,8 +61,8 @@ List of 3D lantern props and linked sound assets deployed in the Senso-ji Kamina
 | Object ID / Name | Item Type / Description | Count | Parent Folder / Workspace Hierarchy | Trigger / Audio Behavior |
 | :--- | :--- | :--- | :--- | :--- |
 | Prop_Lantern_Kaminarimon | Kaminarimon Lantern (Model 3 parts / Pivot -69.00, 7.00, 34.00 / BB 8.00x10.91x8.00) | 1 | Workspace / Props / Senso-ji / Prop_Lantern_Kaminarimon | Rises on zone entry (1.2s) / Resets to hidden on exit |
-| SE_YO | Japanese Accent SE (Sound) | 1 | Workspace / AudioAssets / SE_YO (Fallback: Workspace / Props / AudioAssets) | Plays at start of rising animation (Volume = 0.4) |
-| SE_DEDEN | Attention SE (Sound) | 1 | Workspace / AudioAssets / SE_DEDEN (Fallback: Workspace / Props / AudioAssets) | Plays after 1.2s + 0.5s if still inside zone (Volume = 0.8) |
+| SE_YO | Japanese Accent SE (Sound) | 1 | Workspace / AudioAssets / SE_YO | Plays at start of rising animation (Volume = 0.4) |
+| SE_DEDEN | Attention SE (Sound) | 1 | Workspace / AudioAssets / SE_DEDEN | Plays after 1.2s + 0.5s if still inside zone (Volume = 0.8) |
 
 ## Dynamic Appearance & Audio System Architecture
 
@@ -106,9 +104,8 @@ Objects, client scripts, and audio assets for the Senso-ji Kaminarimon area are 
 
     Workspace
     ├── Props
-    │   ├── Senso-ji
-    │   │   └── Prop_Lantern_Kaminarimon (Lantern_Kaminarimon, kanagu_upper, kanagu_lower)
-    │   └── AudioAssets (Fallback)
+    │   └── Senso-ji
+    │   　  └── Prop_Lantern_Kaminarimon (Lantern_Kaminarimon, kanagu_upper, kanagu_lower)
     └── AudioAssets
         ├── SE_YO (Sound)
         └── SE_DEDEN (Sound)
