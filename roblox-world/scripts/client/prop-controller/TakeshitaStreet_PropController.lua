@@ -40,7 +40,7 @@ local allProps = {}
 local pigletProps = {}
 local crepeProps = {}
 
-for i = 1, 6 do
+for i = 1, 12 do
 	local pName = string.format("Prop_Piglet_%02d", i)
 	local prop = takeshitaFolder:WaitForChild(pName, 5)
 	if prop then
@@ -51,7 +51,7 @@ for i = 1, 6 do
 	end
 end
 
-for i = 1, 6 do
+for i = 1, 12 do
 	local cName = string.format("Prop_Crepe_%02d", i)
 	local prop = takeshitaFolder:WaitForChild(cName, 5)
 	if prop then
@@ -67,8 +67,8 @@ end
 -- ------------------------------------------------------------
 local animationQueue = {
 	crepeProps[6],
-	crepeProps[5],
 	pigletProps[6],
+	crepeProps[5],
 	pigletProps[5],
 	crepeProps[4],
 	pigletProps[4],
@@ -78,6 +78,19 @@ local animationQueue = {
 	pigletProps[2],
 	crepeProps[1],
 	pigletProps[1],
+	crepeProps[8],
+	pigletProps[8],
+	crepeProps[7],
+	pigletProps[7],
+	crepeProps[9],
+	pigletProps[9],
+	crepeProps[10],
+	pigletProps[10],
+	crepeProps[11],
+	pigletProps[11],
+	crepeProps[12],
+	pigletProps[12],
+	
 }
 
 -- ------------------------------------------------------------
