@@ -22,7 +22,6 @@ local popSound = audioFolder and audioFolder:WaitForChild("SE_Pop_Common", 10)
 
 if popSound then
 	popSound.Volume = 0.8
-	popSound.RollOffMaxDistance = 50
 end
 
 -- ------------------------------------------------------------
