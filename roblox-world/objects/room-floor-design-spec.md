@@ -18,11 +18,11 @@ description: "Robloxワールド空間における3つの階層シリンダー�
 
 # Roblox Room Floor Hardware & Spatial Design Spec
 
-本ドキュメントは room-layout-design.md および room-spatial-dimension-spec.md に基づき、空間のベースとなる同心円状シリンダー床（ZONE A, ZONE B, ZONE C）の3Dパーツ構成、寸法、材質、およびカラーリング仕様を定義する。さらに、最上層 ZONE A の中央プラットフォーム上面には、指定された配色ルール（新宿区・渋谷区の緑系、千代田区・港区・中央区・台東区・墨田区の暖色系、海の青色、および黒い境界線を持つ白地図）を反映したテクスチャ画像をUI Corner・UI Stroke付きの ImageLabel として実装する。
+本ドキュメントは room-layout-design.md および room-spatial-dimension-spec.md に基づき、空間のベースとなる同心円状シリンダー床(ZONE A, ZONE B, ZONE C)の3Dパーツ構成、寸法、材質、およびカラーリング仕様を定義する。さらに、最上層 ZONE A の中央プラットフォーム上面には、指定された配色ルール(新宿区・渋谷区の緑系、千代田区・港区・中央区・台東区・墨田区の暖色系、海の青色、および黒い境界線を持つ白地図)を反映したテクスチャ画像をUI Corner・UI Stroke付きの ImageLabel として実装する。
 
 ## Floor 3D Part Hierarchy & Spatial Stacking Logic
 
-床面は3つの円柱パーツ（Cylinder）を垂直方向に重ね合わせるステップ構造（段階的プラットフォーム）として構築する。中央の ZONE A は Spawn Location を内部に隠蔽できるよう十分な厚みを持たせ、最下層の ZONE C は空間全体の基盤として機能させる。ZONE A の上面には東京23区の指定色分け白地図を表示する ImageLabel を配置する。
+床面は3つの円柱パーツ(Cylinder)を垂直方向に重ね合わせるステップ構造(段階的プラットフォーム)として構築する。中央の ZONE A は厚みを持つ中央プラットフォームとして機能し、最下層の ZONE C は空間全体の基盤として機能する。ZONE A の上面には東京23区の指定色分け白地図を表示する ImageLabel を配置する。
 
     Workspace
     └── Floors
@@ -33,44 +33,46 @@ description: "Robloxワールド空間における3つの階層シリンダー�
         ├── ZoneB_Middle_Floor (Part / Cylinder)    --> Size: 0.4, 130.0, 130.0
         │                                             (中間層・交流・ホテルボード層)
         │
-        └── ZoneA_Center_Floor (Part / Cylinder)    --> Size: 2.0, 50.0, 50.0
+        └── ZoneA_Base_Floor (Part / Cylinder)       --> Size: 2.0, 50.0, 50.0
              │                                        (最上層・中央プラットフォーム)
-             ├── Invisible_SpawnLocation            --> Size: 1.0, 12.0, 12.0
-             │                                        (ZONE A 内部に非可視化配置)
-             └─ SurfaceGui_TokyoMap                 --> Face: Top, CanvasSize: 1024 x 1024
-                 └─ ImageLabel_TokyoMap            --> 512 x 512, Circle Mask via UICorner & UIStroke
+             └─ SurfaceGui_TokyoMap (note: instance name has a trailing space) --> Face: Right, CanvasSize: 1024 x 1024
+                 └─ ImageLabel_TokyoMap            --> Size: Scale (1.0, 1.0) filling the 1024 x 1024 canvas, Circle Mask via UICorner & UIStroke
 
-> **Spawn隠蔽と高さ設定（Stacking）**:
-> ZONE A は厚み `2.0 studs`（$Y = 0.0 \sim 2.0$）で構築され、内部に `Size = (1.0, 12.0, 12.0)` の SpawnLocation を完全に内包・隠蔽する。
-> 床面の高位差（ZONE C: $Y=0.2$, ZONE B: $Y=0.4$, ZONE A: $Y=2.0$）により、中心に向かってステージ状に一段高くなる立体感を生み出す。
+    Workspace
+    └── SpawnLocation                               --> Size: 12.0, 1.0, 12.0
+                                                     (ワークスペース直下に可視配置 / Transparency = 0)
+
+> **高さ設定(Stacking)**:
+> 3つの床パーツはいずれも中心 Position (0.00, 0.00, 0.00) に配置され、厚みの違いにより中心に向かってステージ状に一段高くなる立体感を生み出す。
+> 床面の高位差(ZONE C: Top Y = 0.10, ZONE B: Top Y = 0.20, ZONE A: Top Y = 1.00)により、中心に向かって段差が形成される。
+> なお、SpawnLocation は ZONE A 内部に内包されておらず、Workspace 直下に可視状態で配置されている(設計意図との差異に関する改修履歴は本ドキュメントの対象外)。
 
 ---
 
 ## Color & Material Setup
 
-各ゾーンの床面は、展示オブジェクト（案内板・店舗ボード）の視認性を損なわず、かつ空間全体のテーマ（秋のシックなモダンサイバーテイスト）に馴染む色・材質を設定する。
+各ゾーンの床面は、展示オブジェクト(案内板・店舗ボード)の視認性を損なわず、かつ空間全体のテーマに馴染む色・材質を設定する。
 
 ### Hardware Floor Parts Specifications
 
-| Zone Object | Material | Color (RGB) | Surface Color Name | Design Rationale & Visual Effect |
+| Zone Object | Material | Color (RGB) | BrickColor Name | Design Rationale & Visual Effect |
 | :--- | :--- | :--- | :--- | :--- |
-| **ZoneA_Center_Floor (中央)** | `SmoothPlastic` | `[220, 222, 225]` | Light Warm Gray | シンプルの極致を意識したマットなライトグレー。上面に配置される「東京23区地図」のカラーリングとラインを美しく引き立てるニュートラルカラー。Spawnを隠蔽する分厚い筐体。 |
-| **ZoneB_Middle_Floor (中間)** | `SmoothPlastic` | `[45, 48, 55]` | Charcoal Neutral Gray | 中間の繋ぎとなる落ち着いたダークグレー。ZONE A と ZONE C の段差・境目をクリアに視認させつつ、周囲のホテルボードやゲートを引き立てる。 |
-| **ZoneC_Base_Floor (最下層)** | `SmoothPlastic` | `[18, 20, 26]` | Deep Dark Slate | 上部に配置される info-board-featured-spots.md や info-board-specific-shops.md のビジュアルおよび文字・発光パーツが最も際立つ超低明度・無彩色のダークトーン。 |
+| **ZoneA_Base_Floor (中央)** | `Wood` | `[0, 0, 0]` | Really black | 中央プラットフォームの基調となる黒基調のウッドマテリアル。上面に配置される「東京23区地図」のカラーリングとラインを引き立てるダークベース。 |
+| **ZoneB_Middle_Floor (中間)** | `Wood` | `[188, 155, 93]` | Cork | 中間の繋ぎとなる落ち着いたコルク色のウッドマテリアル。ZONE A と ZONE C の段差・境目をクリアに視認させる。 |
+| **ZoneC_Base_Floor (最下層)** | `SmoothPlastic` | `[0, 20, 26]` | Really black (dark tone) | 上部に配置される案内板・店舗ボードのビジュアルおよび文字・発光パーツが最も際立つ超低明度のダークスレートトーン。 |
 
 > **ZONE C におけるオブジェクト視認性補足**:
-> ZONE C の床面を極めて明度の低い `[18, 20, 26]`（Deep Dark Slate）に設定することで、空中に浮遊する info-board-specific-shops.md のネオンリングや鮮やかな赤背景カテゴリバッジとの間に強力なコントラストを生み出し、プレイヤー視点での視認性を極大化させる。
+> ZONE C の床面を極めて明度の低い [0, 20, 26] に設定することで、空中に浮遊する店舗ボードのネオンリングや鮮やかな赤背景カテゴリバッジとの間に強力なコントラストを生み出し、プレイヤー視点での視認性を極大化させる。
 
 ---
 
 ## Dimensional Data & Transform Summary
 
-| Zone Name | Shape | Radius ($R$) | Diameter ($D$) | Size $(X, Y, Z)$ | Position $(X, Y, Z)$ | Orientation $(R_x, R_y, R_z)$ | Top Elevation ($Y$) |
+| Zone Name | Shape | Radius (R) | Diameter (D) | Size (X, Y, Z) | Position (X, Y, Z) | Orientation (Rx, Ry, Rz) | Top Elevation (Y) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ZoneA_Center_Floor** | Cylinder | `25.0 studs` | `50.0 studs` | `2.0, 50.0, 50.0` | `(0.00, 1.00, 0.00)` | `(0, 0, 90)` | `Y = 2.00` |
-| **ZoneB_Middle_Floor** | Cylinder | `65.0 studs` | `130.0 studs` | `0.4, 130.0, 130.0` | `(0.00, 0.20, 0.00)` | `(0, 0, 90)` | `Y = 0.40` |
-| **ZoneC_Base_Floor** | Cylinder | `115.0 studs` | `230.0 studs` | `0.2, 230.0, 230.0` | `(0.00, 0.10, 0.00)` | `(0, 0, 90)` | `Y = 0.20` |
-
+| **ZoneA_Base_Floor** | Cylinder | `25.0 studs` | `50.0 studs` | `2.0, 50.0, 50.0` | `(0.00, 0.00, 0.00)` | `(0, -174, 90)` | `Y = 1.00` |
+| **ZoneB_Middle_Floor** | Cylinder | `65.0 studs` | `130.0 studs` | `0.4, 130.0, 130.0` | `(0.00, 0.00, 0.00)` | `(0, 0, 90)` | `Y = 0.20` |
+| **ZoneC_Base_Floor** | Cylinder | `115.0 studs` | `230.0 studs` | `0.2, 230.0, 230.0` | `(0.00, 0.00, 0.00)` | `(0, -12, 90)` | `Y = 0.10` |
 ---
 
 ## Tokyo 23-Ward Map SurfaceGui & ImageLabel Spec (ZoneA Top Surface)
